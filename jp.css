@@ -1,0 +1,166 @@
+/* ===================== 日语口语模块 ===================== */
+.jp-today-card, .jp-review-card, .jp-manage-card {
+  margin-bottom: 14px;
+}
+.jp-card-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5A9EB8;
+  margin-bottom: 10px;
+}
+.jp-task-unit {
+  display: inline-block;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #7FBCD1, #5A9EB8);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.jp-task-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #334155;
+  line-height: 1.3;
+}
+.jp-task-note {
+  font-size: 14px;
+  color: #94A3B8;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.jp-task-status {
+  font-size: 13px;
+  color: #4FA876;
+  margin-top: 10px;
+  min-height: 16px;
+}
+.jp-task-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.jp-task-actions button {
+  flex: 1;
+}
+.jp-today-card.completed {
+  background: linear-gradient(135deg, #F1FBF4, #E8F6EE);
+}
+.jp-today-empty {
+  text-align: center;
+  color: #94A3B8;
+  padding: 24px 10px;
+  font-size: 15px;
+}
+.jp-review-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #E2E8F0;
+}
+.jp-review-item:first-child { border-top: none; }
+.jp-review-info {
+  font-size: 14px;
+  color: #334155;
+}
+.jp-review-unit {
+  display: inline-block;
+  font-size: 11px;
+  background: #FCEFD6;
+  color: #B8860B;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+.jp-review-done { white-space: nowrap; padding: 8px 14px; font-size: 13px; }
+.jp-review-empty { text-align: center; color: #94A3B8; padding: 18px 10px; font-size: 14px; }
+.jp-progress {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  background: #EAF6FB;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.jp-manage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.jp-manage-tip {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.jp-section-list { display: flex; flex-direction: column; gap: 8px; }
+.jp-sec-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #F4F8FB;
+  border: 1px solid transparent;
+}
+.jp-sec-item.current { border-color: #7FBCD1; background: #EAF6FB; }
+.jp-sec-item.done { opacity: 0.7; }
+.jp-sec-info { font-size: 14px; color: #334155; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.jp-sec-unit {
+  font-size: 11px;
+  background: #E3EEF3;
+  color: #5A9EB8;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.jp-sec-badge { font-size: 12px; color: #4FA876; }
+.jp-sec-badge.cur { color: #5A9EB8; font-weight: 700; }
+.jp-sec-actions { display: flex; gap: 6px; }
+.jp-sec-edit, .jp-sec-del {
+  border: none;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #94A3B8;
+}
+.jp-sec-del { color: #E07A7A; }
+.jp-sec-link {
+  border: none;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #5A9EB8;
+}
+.jp-sec-video {
+  font-size: 13px;
+  text-decoration: none;
+  filter: grayscale(0.1);
+}
+/* 今日任务卡：观看视频按钮（整块可点） */
+.btn-video {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(135deg, #FB7299, #FF9AB7);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(251, 114, 153, 0.28);
+}
+.btn-video:active { opacity: 0.85; }
+.jp-review-video {
+  text-decoration: none;
+  font-size: 15px;
+  margin-left: 4px;
+}

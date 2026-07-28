@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#E8F4F8">
+  <title>不睡的工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="jp.css">
+</head>
+<body class="bg-slate-50 text-slate-700 overflow-hidden">
+  <!-- 顶部应用栏 -->
+  <header class="app-header">
+    <button id="menuBtn" class="icon-btn" aria-label="菜单">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+    </button>
+    <div class="app-title">
+      <h1>不睡的工作台</h1>
+      <p>创作 · 学习 · 生活</p>
+    </div>
+    <div class="header-date">
+      <span id="headerDate">2026年7月26日</span>
+      <span class="weekday" id="headerWeekday">星期日</span>
+    </div>
+  </header>
+
+  <!-- 左侧抽屉导航 -->
+  <aside id="drawer" class="drawer">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-avatar">🔍</div>
+        <div>
+          <h2>不睡的工作台</h2>
+          <p>专注 · 记录 · 思考</p>
+        </div>
+      </div>
+      <nav class="drawer-nav">
+        <button class="nav-item active" data-view="plan" data-icon="✅">
+          <span class="nav-icon">✅</span>
+          <span>今日计划</span>
+        </button>
+        <button class="nav-item" data-view="money" data-icon="💰">
+          <span class="nav-icon">💰</span>
+          <span>每日记账</span>
+        </button>
+        <button class="nav-item" data-view="calendar" data-icon="🗓️">
+          <span class="nav-icon">🗓️</span>
+          <span>日历</span>
+        </button>
+        <button class="nav-item" data-view="ideas" data-icon="💡">
+          <span class="nav-icon">💡</span>
+          <span>突发奇想</span>
+        </button>
+        <button class="nav-item" data-view="graph" data-icon="🕸️">
+          <span class="nav-icon">🕸️</span>
+          <span>思绪万千</span>
+        </button>
+        <button class="nav-item" data-view="jp" data-icon="🗣️">
+          <span class="nav-icon">🗣️</span>
+          <span>日语口语</span>
+        </button>
+      </nav>
+      <div class="drawer-footer">
+        <button class="sync-btn" id="syncBtn">🔄 立即同步</button>
+        <p id="syncStatus">本地模式</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="mainContent" class="main-content">
+    <!-- 每日计划 -->
+    <section id="view-plan" class="view active">
+      <div class="section-header">
+        <h2><span class="section-icon">✅</span> 今日计划</h2>
+        <p class="section-subtitle">汇总全平台待办 · 掌控每一天</p>
+      </div>
+      <div class="plan-date-bar card">
+        <div class="plan-date-pick">
+          <span class="plan-date-label">🗓️ 记录日期</span>
+          <input type="date" id="planDatePicker">
+        </div>
+        <button id="planTodayBtn" class="btn-secondary today-pill">今天</button>
+      </div>
+      <div class="progress-card">
+        <div class="progress-ring" id="planProgressRing">
+          <svg viewBox="0 0 100 100">
+            <circle class="progress-bg" cx="50" cy="50" r="42"></circle>
+            <circle class="progress-fill" id="planProgressCircle" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"></circle>
+          </svg>
+          <div class="progress-text" id="planProgressText">0%</div>
+        </div>
+        <div class="progress-info">
+          <p class="progress-label" id="planProgressLabel">今日完成率</p>
+          <p class="progress-detail"><span id="planDoneCount">0</span> / <span id="planTotalCount">0</span> 项</p>
+        </div>
+      </div>
+      <div class="card add-task-card">
+        <input type="text" id="newTaskInput" placeholder="添加新任务..." maxlength="80">
+        <div class="task-add-row">
+          <select id="newTaskPriority">
+            <option value="high">高优先级</option>
+            <option value="medium" selected>中优先级</option>
+            <option value="low">低优先级</option>
+          </select>
+          <button id="addTaskBtn" class="btn-primary">添加</button>
+        </div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+      <div class="empty-state" id="taskEmptyState" style="display:none;">
+        <div class="empty-emoji">🌿</div>
+        <p id="taskEmptyText">今日暂无任务，去添加一个吧</p>
+      </div>
+    </section>
+
+    <!-- 每日记账 -->
+    <section id="view-money" class="view">
+      <div class="section-header">
+        <h2><span class="section-icon">💰</span> 每日记账</h2>
+        <p class="section-subtitle">清清楚楚花钱 · 明明白白生活</p>
+      </div>
+      <div class="money-summary-card">
+        <div class="money-date" id="moneyDate">7月26日 今日</div>
+        <div class="money-amounts">
+          <div class="money-in">
+            <span class="money-label">收入</span>
+            <span class="money-value" id="moneyIn">¥0.00</span>
+          </div>
+          <div class="money-out">
+            <span class="money-label">支出</span>
+            <span class="money-value" id="moneyOut">¥0.00</span>
+          </div>
+          <div class="money-balance">
+            <span class="money-label">结余</span>
+            <span class="money-value" id="moneyBalance">¥0.00</span>
+          </div>
+        </div>
+      </div>
+      <div class="card money-form-card">
+        <div class="form-row">
+          <button class="type-toggle active" data-type="expense" id="expenseToggle">支出</button>
+          <button class="type-toggle" data-type="income" id="incomeToggle">收入</button>
+        </div>
+        <input type="number" id="moneyAmount" placeholder="金额" step="0.01">
+        <select id="moneyCategory">
+          <option value="餐饮">餐饮</option>
+          <option value="交通">交通</option>
+          <option value="购物">购物</option>
+          <option value="娱乐">娱乐</option>
+          <option value="学习">学习</option>
+          <option value="日用">日用</option>
+          <option value="其他">其他</option>
+        </select>
+        <input type="text" id="moneyNote" placeholder="备注（可选）" maxlength="40">
+        <button id="addMoneyBtn" class="btn-primary w-full">记一笔</button>
+      </div>
+      <div class="chart-card">
+        <h3>今日开销分布</h3>
+        <div class="chart-wrap">
+          <canvas id="moneyChart" width="160" height="160"></canvas>
+          <div class="chart-legend" id="moneyLegend"></div>
+        </div>
+      </div>
+      <div class="money-list" id="moneyList"></div>
+    </section>
+
+    <!-- 日历 -->
+    <section id="view-calendar" class="view">
+      <div class="section-header">
+        <h2><span class="section-icon">🗓️</span> 日历</h2>
+        <p class="section-subtitle">安排日程 · 标记重要日子</p>
+      </div>
+      <div class="calendar-card">
+        <div class="calendar-header">
+          <button id="prevMonth" class="icon-btn-sm">‹</button>
+          <span id="calendarMonth">2026年7月</span>
+          <button id="nextMonth" class="icon-btn-sm">›</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+        <div class="calendar-legend">
+          <span><i class="lg-dot lg-green"></i>全部完成</span>
+          <span><i class="lg-dot lg-red"></i>未完成</span>
+          <span><i class="lg-dot lg-yellow"></i>有放弃</span>
+          <span><i class="lg-dot lg-event"></i>有日程</span>
+        </div>
+      </div>
+      <div class="card event-form-card">
+        <input type="text" id="eventInput" placeholder="添加日程..." maxlength="60">
+        <button id="addEventBtn" class="btn-primary">添加日程</button>
+      </div>
+      <div class="event-list" id="eventList">
+        <div class="empty-state">
+          <div class="empty-emoji">📌</div>
+          <p>选择日期查看或添加日程</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 突发奇想 -->
+    <section id="view-ideas" class="view">
+      <div class="section-header">
+        <h2><span class="section-icon">💡</span> 突发奇想</h2>
+        <p class="section-subtitle">捕捉灵感 · 串联思考</p>
+      </div>
+      <div class="ideas-toolbar">
+        <div class="search-box">
+          <input type="text" id="ideaSearch" placeholder="搜索笔记或 #标签">
+        </div>
+        <button id="newIdeaBtn" class="btn-primary">+ 新笔记</button>
+      </div>
+      <div class="ideas-layout" id="ideasLayout">
+        <div class="ideas-list-panel" id="ideasListPanel">
+          <div class="ideas-list" id="ideasList"></div>
+        </div>
+        <div class="ideas-editor-panel" id="ideasEditorPanel">
+          <div class="editor-header">
+            <input type="text" id="ideaTitle" placeholder="笔记标题">
+            <div class="editor-actions">
+              <button id="linkNoteBtn" class="btn-secondary">🔗 关联笔记</button>
+              <button id="deleteIdeaBtn" class="btn-danger">删除</button>
+            </div>
+          </div>
+          <div class="editor-tags">
+            <input type="text" id="ideaTags" placeholder="#标签 用空格分隔">
+          </div>
+          <div class="editor-body" id="ideaEditor" contenteditable="true" placeholder="在这里记录你的想法..."></div>
+          <div class="backlinks" id="backlinks">
+            <h4>反向链接</h4>
+            <div id="backlinksList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 思绪万千 -->
+    <section id="view-graph" class="view">
+      <div class="section-header">
+        <h2><span class="section-icon">🕸️</span> 思绪万千</h2>
+        <p class="section-subtitle">一张图看清所有思绪的关联</p>
+      </div>
+      <div class="graph-toolbar">
+        <select id="graphTagFilter">
+          <option value="">全部标签</option>
+        </select>
+        <label class="toggle-label">
+          <input type="checkbox" id="hideIsolated" checked>
+          <span>隐藏孤立笔记</span>
+        </label>
+      </div>
+      <div class="graph-canvas-wrap">
+        <canvas id="graphCanvas"></canvas>
+        <div class="graph-hint">单指拖拽 · 双指缩放 · 点击打开笔记</div>
+      </div>
+      <div class="graph-stats" id="graphStats"></div>
+    </section>
+
+    <!-- 日语口语 -->
+    <section id="view-jp" class="view">
+      <div class="section-header">
+        <h2><span class="section-icon">🗣️</span> 日语口语</h2>
+        <p class="section-subtitle">每日 6:00 自动更新 · 影子跟读训练</p>
+      </div>
+
+      <div class="card jp-today-card">
+        <div class="jp-card-tag">🗣️ 今日学习任务</div>
+        <div id="jpTodayEmpty" class="jp-today-empty" style="display:none;">🎉 全部章节已完成！可在下方「章节管理」继续添加。</div>
+        <div id="jpTodayBody">
+          <div class="jp-task-unit" id="jpTaskUnit">Unit</div>
+          <div class="jp-task-title" id="jpTaskTitle">—</div>
+          <div class="jp-task-note" id="jpTaskNote"></div>
+          <div class="jp-task-status" id="jpTaskStatus"></div>
+          <div class="jp-task-actions">
+            <button id="jpDoneBtn" class="btn-primary jp-done">✅ 完成</button>
+            <button id="jpMissBtn" class="btn-secondary jp-miss">❌ 未完成</button>
+          </div>
+          <a id="jpVideoBtn" class="btn-video" target="_blank" rel="noopener">📺 观看今日视频（B站）</a>
+        </div>
+      </div>
+
+      <div class="card jp-review-card">
+        <div class="jp-card-tag">🔁 今日复习（艾宾浩斯遗忘曲线）</div>
+        <div id="jpReviewList" class="jp-review-list"></div>
+        <div id="jpReviewEmpty" class="jp-review-empty" style="display:none;">暂无复习任务</div>
+      </div>
+
+      <div class="jp-progress" id="jpProgress"></div>
+
+      <div class="card jp-manage-card">
+        <div class="jp-manage-head">
+          <span class="jp-card-tag">📚 章节管理</span>
+          <button id="jpAddSectionBtn" class="btn-secondary">+ 添加章节</button>
+        </div>
+        <p class="jp-manage-tip">提示：每个章节已自动绑定 B 站对应分 P 视频，点「链接」可修改 / 补全跳转地址（顺序按 Unit 排好，共 16 个分 P）。</p>
+        <div id="jpSectionList" class="jp-section-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部快捷导航（仅保留 4 个核心模块，其余功能均收纳于侧边导航栏） -->
+  <nav class="bottom-nav">
+    <button class="bottom-item active" data-view="plan">
+      <span class="bottom-icon">✅</span>
+      <span>今日</span>
+    </button>
+    <button class="bottom-item" data-view="money">
+      <span class="bottom-icon">💰</span>
+      <span>记账</span>
+    </button>
+    <button class="bottom-item" data-view="calendar">
+      <span class="bottom-icon">🗓️</span>
+      <span>日历</span>
+    </button>
+    <button class="bottom-item" data-view="ideas">
+      <span class="bottom-icon">💡</span>
+      <span>灵感</span>
+    </button>
+  </nav>
+
+  <!-- 关联笔记选择器 -->
+  <div class="modal" id="linkModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>关联笔记</h3>
+        <button class="modal-close" id="closeLinkModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="link-list" id="linkList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 日期详情底部卡片 -->
+  <div class="modal" id="daySheet">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="sheetDate">日期</h3>
+        <button class="modal-close" id="closeDaySheet">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="sheet-status" id="sheetStatus"></div>
+        <div id="sheetPlanBlock">
+          <div class="sheet-section-title">当日计划</div>
+          <div id="sheetPlanList" class="sheet-plan-list"></div>
+        </div>
+        <div id="sheetScheduleArea" class="sheet-schedule-area" style="display:none;">
+          <div class="sheet-section-title">当日日程</div>
+          <div class="day-modal-add">
+            <input type="text" id="sheetEventInput" placeholder="新增日程..." maxlength="60">
+            <button id="sheetAddEventBtn" class="btn-primary">添加</button>
+          </div>
+          <p class="day-modal-tip">📌 该日程将在当天自动加入【今日计划】</p>
+          <div id="sheetEvents"></div>
+        </div>
+        <button id="sheetJumpBtn" class="btn-primary w-full sheet-jump">跳转到该日期「今日计划」→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
