@@ -26,8 +26,8 @@ function showToast(msg) {
 // 纯前端用 fetch 调用 Supabase REST API，无需任何外部库（规避 CDN/墙问题）。
 // 单人匿名 = 所有设备读写同一个共享行（key='default'），无账号体系。
 const SYNC_CONFIG = {
-  url: 'YOUR_SUPABASE_URL',            // 例：https://xxxx.supabase.co
-  anonKey: 'YOUR_SUPABASE_ANON_KEY',   // Supabase 项目 anon public key
+  url: 'https://hjdftftlsuxnthbktbro.supabase.co',            // 例：https://xxxx.supabase.co
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqZGZ0ZnRsc3V4bnRoYmt0YnJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyMjY4NjYsImV4cCI6MjEwMDgwMjg2Nn0.x1faNNVZFAavfliYI7QrWyfixF8ycvqjjVAwdJbeVuw',   // Supabase 项目 anon public key
   table: 'workbench_state',
   rowKey: 'default'
 };
